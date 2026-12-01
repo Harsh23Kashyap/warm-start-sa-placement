@@ -1,0 +1,23 @@
+{
+ "complete_instances": 60,
+ "primary_warm01_over_cold1": {
+  "n": 60,
+  "ratio": 1.5050286166182685,
+  "lo": 1.4756270040704988,
+  "hi": 1.5350160512050932
+ },
+ "warm01_over_cold01": {
+  "n": 60,
+  "ratio": 0.9342796889135513,
+  "lo": 0.9194275830874489,
+  "hi": 0.9493717103692556
+ },
+ "warm01_over_cold3": {
+  "n": 60,
+  "ratio": 1.7152414342837934,
+  "lo": 1.6900956500755822,
+  "hi": 1.7407613455205062
+ },
+ "warm_wins_at_01": 53,
+ "verdict": "(b) partial: warm beats cold at 0.1 N^2 but not within 3% of cold at N^2"
+}

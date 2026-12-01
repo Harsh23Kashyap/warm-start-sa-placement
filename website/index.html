@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Warm start for annealing placement in nanomodular electronics</title>
+  <meta name="description" content="An independent study: does a netlist-ordered warm start let simulated annealing placement stop at a tenth of the iteration budget?">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The file data.json was missing, unreadable or not in the expected shape.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <header class="masthead">
+        <p class="kicker">Independent study of arXiv 2510.03126v1, nanomodular placement and routing</p>
+        <h1>Can a netlist-ordered warm start let annealing placement stop at a tenth of the usual budget?</h1>
+      </header>
+
+      <div class="die-plan">
+        <section class="finding" aria-labelledby="finding-h">
+          <h2 id="finding-h">Result on the 4-bit adder, 60 instances</h2>
+          <p class="lead">Over 60 of 60 instances of a 4-bit NAND2 adder (144 transistors, 288 sites), a warm start at 0.1 N<sup>2</sup> iterations ended with <strong>1.505 times</strong> the wire length of a cold start at N<sup>2</sup> (95% CI 1.476 to 1.535).</p>
+          <p class="verdict"><span class="notch" aria-hidden="true"></span><span>The sealed target was an upper bound of at most 1.03, so the hypothesis that the warm start matches the N<sup>2</sup> result within 3% failed.</span></p>
+          <h3>Control at the equal 0.1 N<sup>2</sup> budget, same 60 instances</h3>
+          <p>The warm start ended at 0.934 times the cold start wire length (95% CI 0.919 to 0.949) and was lower in 53 of 60 instances.</p>
+          <p><a class="action" href="#compare">Compare the cold start budgets</a></p>
+        </section>
+
+        <figure class="ruler-figure" aria-labelledby="ruler-cap">
+          <figcaption id="ruler-cap">4-bit adder, 60 instances: warm start at 0.1 N<sup>2</sup> over a cold start at each budget, with 95% intervals</figcaption>
+          <div id="ruler" class="ruler" role="img" aria-label="Ratio ruler. The same values are in the table below."></div>
+          <div class="scroll-region" role="region" aria-label="Ratio table" tabindex="0">
+            <table id="ruler-table">
+              <caption class="sr-only">Warm over cold wire length ratio for each cold start budget</caption>
+              <thead><tr><th scope="col">Cold start budget</th><th scope="col">Ratio</th><th scope="col">95% interval</th><th scope="col">Claim</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+
+      <section id="compare" class="application" aria-labelledby="compare-h">
+        <h2 id="compare-h">Compare cold start budgets on the 4-bit adder</h2>
+        <p class="note">What this application does: you pick one cold start budget and a second one to set beside it. Each card shows the measured ratio, its interval, the wall seconds and the claim and evidence file it comes from. Export writes the comparison with the data hash and claim ids; website/tools/check_export.py accepts it only if every value matches the published data.</p>
+        <div class="app-grid">
+          <fieldset class="picker">
+            <legend>Cold start budget</legend>
+            <div id="budgets" role="radiogroup" aria-label="Cold start budget"></div>
+            <label for="compare-with">Set beside it</label>
+            <select id="compare-with"></select>
+            <div class="playrow">
+              <button id="play" type="button">Play the three budgets</button>
+              <button id="pause" type="button" hidden>Pause</button>
+              <span id="playstate" class="muted" aria-live="polite">not started</span>
+            </div>
+          </fieldset>
+          <div class="cards">
+            <article id="card-a" class="card selected" aria-live="polite"></article>
+            <article id="card-b" class="card"></article>
+          </div>
+        </div>
+        <div class="exportrow">
+          <button id="export" type="button">Export this comparison</button>
+          <span id="export-status" class="muted" role="status"></span>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-label="Details">
+        <details>
+          <summary>The paper: what it set out to do and its method</summary>
+          <div class="body">
+            <p>Song, Daglis, Filler and Saeed study placement and wire routing for nanomodular electronics. Transistors are deposited imprecisely on a substrate and wires are printed afterwards, so every physical chip has its own layout and placement and routing run once per chip. The goal is short total print time, which depends on total wire length and on how long the algorithms themselves take.</p>
+            <p>Their placement step is simulated annealing. It starts from a random mapping of logical transistors onto physical sites of the same type, then moves or swaps components within a radius that shrinks as the temperature falls. The cost is the sum over nets of the minimum spanning tree length of the pin positions. Large circuits are first partitioned into blocks, and routing then runs on a grid with breadth-first search or A* search.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What we reproduced: the 2-bit baseline, 3 seeds</summary>
+          <div class="body">
+            <p>On a 2-bit development slice (3 seeds) our cold SA fell from 508.79 to 326.68 to 224.65 at 0.01, 0.1 and 1 N<sup>2</sup>. That is the steep fall the paper reports. At 3 N<sup>2</sup> it was still 8.6% lower than at N<sup>2</sup>, so the plateau the paper shows near N<sup>2</sup> did not appear with our own schedule.</p>
+            <p>This is a difference in setup, not a claim that the paper is wrong: the paper gives no numeric temperature schedule, so our schedule, move radius and pin positions are our own.</p>
+            <p>Our code is a separate Python implementation of the placement and pre-routing MST wire length only; routing, partitioning and the paper's circuits and runtime ratios are not covered.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Our extension: the warm start on the 4-bit adder, 60 instances</summary>
+          <div class="body">
+            <p>The warm start lays the components out in breadth-first netlist order along a back-and-forth walk of same-type sites, then anneals from a cooler starting temperature. The cold start is the paper's random mapping.</p>
+            <p>Mean initial wire length is 1181.12 for the warm start and 1489.42 for a random start over 60 instances each, so the ordering does supply locality.</p>
+            <p>Against a cold start at 3 N<sup>2</sup> the warm start ratio is 1.715 (95% CI 1.690 to 1.741).</p>
+            <p>Summed wall seconds over 60 instances: warm 0.1 N<sup>2</sup> 10.1, cold 0.1 N<sup>2</sup> 9.9, cold N<sup>2</sup> 47.1, cold 3 N<sup>2</sup> 127.1.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Methods and limits of the 4-bit run</summary>
+          <div class="body">
+            <p>The 95% interval half-width is 2.0%, inside the 3% precision floor, so the result is conclusive at this precision.</p>
+            <ul>
+              <li>One circuit family, our own NAND2 ripple adders, far smaller than the paper's circuits. The paper's netlists are not released.</li>
+              <li>One warm start temperature scale was tested. A different scale or schedule could narrow the gap.</li>
+              <li>The N<sup>2</sup> reference is our own cold SA, not the paper's converged point; the baseline disclosure above shows where our schedule differs.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Evidence: validation and clean rerun of the 4-bit run</summary>
+          <div class="body">
+            <p>A separate validator passed 14 of 14 checks and rejected 7 of 7 corrupted copies of the outputs.</p>
+            <p>A clean rerun reproduced 720 of 720 wire length, initial wire length and T0 values bitwise and gave the same verdict.</p>
+            <p>Every number on this page is a claim in claims.json, each with a pointer into results/.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Sources and licences</summary>
+          <div class="body">
+            <ul>
+              <li>Paper: <a href="https://arxiv.org/abs/2510.03126">Algorithmic Tradeoff Exploration for Component Placement and Wire Routing in Nanomodular Electronics</a>, arXiv v1. No code or netlists were released with it.</li>
+              <li>Our placement code, netlists and results: written for this study.</li>
+              <li>Design review list: Unslop by Damir Sokolovsky, CC BY 4.0. See THIRD_PARTY_NOTICES.md.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Algorithmic Tradeoff Exploration for Component Placement and Wire Routing in Nanomodular Electronics; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

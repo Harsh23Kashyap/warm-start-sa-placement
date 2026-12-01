@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-020-prefs"],
+  "steps": [
+    {"name": "select cold start at 3 N2", "actions": [{"click": "[data-ref=cold3]"}], "expect": [{"text": ["#card-a", "1\\.715"]}, {"text": ["#card-a", "C5"]}]},
+    {"name": "compare with cold start at 0.1 N2", "actions": [{"select": ["#compare-with", "cold01"]}], "expect": [{"text": ["#card-b", "0\\.934"]}, {"text": ["#card-b", "53|C4"]}]},
+    {"name": "arrow key moves the budget", "actions": [{"focus": "[data-ref=cold3]"}, {"press": "ArrowUp"}], "expect": [{"text": ["#card-a", "1\\.505"]}]},
+    {"name": "open the paper disclosure", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] .body p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

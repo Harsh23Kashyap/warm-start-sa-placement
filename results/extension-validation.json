@@ -1,0 +1,187 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension-run1/records.jsonl": "27c6f32b57cd432c4f5e18fd09da2826f8403eae174a8fbc27895dae6f8463a3",
+  "results/extension-run1/progress.jsonl": "89859acc7c29bc5163aad653a7a982495cd5eeabeaf0417b6071a387021a5f9c",
+  "results/extension-run1/analysis.json": "6c02522123acc38dcb681938767f5513570b272faa469263fc2f80c7739e8f76",
+  "PROTOCOL.md": "960049baab294f93afc426c9dd6a81c3d17548828236c229250e162554d0fee7",
+  "results/freeze.json": "5e3d39cab74d4c4a5441ea5abf58bd21807c9ee3e80fdaf0f424e9ed2683346a",
+  "results/extension-run1/receipts (240 files, sha256 of sorted concatenation)": "d25f04107603aa3492f4175b5e2d612de03d438addeef97ad74db23fcc2363e3"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "count records == 240",
+   "ok": true,
+   "detail": "240 records"
+  },
+  {
+   "name": "count receipts == 240",
+   "ok": true,
+   "detail": "240 receipts"
+  },
+  {
+   "name": "progress: 240 ok, 0 failed",
+   "ok": true,
+   "detail": "240 ok of 240 lines"
+  },
+  {
+   "name": "records follow sealed grid order, sa_seed == layout_seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate (seed, start, budget)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: cohort seeds exactly 1..60, dev seeds 101..103 absent",
+   "ok": true,
+   "detail": "60 seeds"
+  },
+  {
+   "name": "circuit: bits 4, N 144 logical, 288 sites, VDD/GND ignored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "iterations == round(budget * N^2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "each record equals its receipt stdout, command and seconds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt input hashes equal the sealed hashes in results/freeze.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress psi_r equals record psi_r in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identities: cold arms share start and T0; warm T0 = 0.05 x cold T0; final <= initial",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recomputed endpoint, intervals, wins and verdict equal analysis.json",
+   "ok": true,
+   "detail": "ratio to 1e-9 relative; bounds to 1e-5 (runner uses t = 2.0010, validator computes t from the density)"
+  },
+  {
+   "name": "mechanism check: mean warm initial Psi_r below mean random initial",
+   "ok": true,
+   "detail": "1181.12 vs 1489.42"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap records 0 and 1",
+   "rejected": true,
+   "failed_checks": [
+    "records follow sealed grid order, sa_seed == layout_seed",
+    "each record equals its receipt stdout, command and seconds",
+    "progress psi_r equals record psi_r in order"
+   ]
+  },
+  {
+   "name": "score change: cold N^2 Psi_r of seed 1 times 1.001",
+   "rejected": true,
+   "failed_checks": [
+    "each record equals its receipt stdout, command and seconds",
+    "progress psi_r equals record psi_r in order",
+    "recomputed endpoint, intervals, wins and verdict equal analysis.json"
+   ]
+  },
+  {
+   "name": "score change in record and progress together",
+   "rejected": true,
+   "failed_checks": [
+    "each record equals its receipt stdout, command and seconds",
+    "recomputed endpoint, intervals, wins and verdict equal analysis.json"
+   ]
+  },
+  {
+   "name": "membership change: drop all four arms of seed 2",
+   "rejected": true,
+   "failed_checks": [
+    "count records == 240",
+    "records follow sealed grid order, sa_seed == layout_seed",
+    "split: cohort seeds exactly 1..60, dev seeds 101..103 absent",
+    "each record equals its receipt stdout, command and seconds",
+    "progress psi_r equals record psi_r in order",
+    "identities: cold arms share start and T0; warm T0 = 0.05 x cold T0; final <= initial",
+    "recomputed endpoint, intervals, wins and verdict equal analysis.json"
+   ]
+  },
+  {
+   "name": "membership change: seed 2 relabelled as dev seed 101",
+   "rejected": true,
+   "failed_checks": [
+    "records follow sealed grid order, sa_seed == layout_seed",
+    "split: cohort seeds exactly 1..60, dev seeds 101..103 absent",
+    "each record equals its receipt stdout, command and seconds",
+    "identities: cold arms share start and T0; warm T0 = 0.05 x cold T0; final <= initial",
+    "recomputed endpoint, intervals, wins and verdict equal analysis.json"
+   ]
+  },
+  {
+   "name": "label flip: warm and cold 0.1 N^2 of seed 1 swapped",
+   "rejected": true,
+   "failed_checks": [
+    "records follow sealed grid order, sa_seed == layout_seed",
+    "each record equals its receipt stdout, command and seconds",
+    "identities: cold arms share start and T0; warm T0 = 0.05 x cold T0; final <= initial",
+    "recomputed endpoint, intervals, wins and verdict equal analysis.json"
+   ]
+  },
+  {
+   "name": "hash change: receipt 0 input hash altered",
+   "rejected": true,
+   "failed_checks": [
+    "receipt input hashes equal the sealed hashes in results/freeze.json"
+   ]
+  }
+ ],
+ "t_quantile_0975_df59": 2.000995378088369,
+ "recomputed": {
+  "primary_endpoint": 1.5050286166182685,
+  "complete_instances": 60,
+  "primary": {
+   "n": 60,
+   "ratio": 1.5050286166182685,
+   "lo": 1.4756270713146606,
+   "hi": 1.5350159812545823
+  },
+  "warm01_over_cold01": {
+   "n": 60,
+   "ratio": 0.9342796889135513,
+   "lo": 0.9194276171187267,
+   "hi": 0.9493716752296407
+  },
+  "warm01_over_cold3": {
+   "n": 60,
+   "ratio": 1.7152414342837934,
+   "lo": 1.6900957077294976,
+   "hi": 1.7407612861382435
+  },
+  "warm_wins_at_01": 53,
+  "primary_half_width": 0.01992478036975398,
+  "verdict": "(b)",
+  "mean_initial_warm": 1181.1168555640847,
+  "mean_initial_random": 1489.424092914371,
+  "wall_seconds_per_arm": {
+   "warm 0.1": 10.1,
+   "random 0.1": 9.9,
+   "random 1.0": 47.1,
+   "random 3.0": 127.1
+  }
+ }
+}

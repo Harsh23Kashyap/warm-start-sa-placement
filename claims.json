@@ -1,0 +1,170 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Over 60 of 60 instances of a 4-bit NAND2 adder (144 transistors, 288 sites), a netlist-ordered warm start at 0.1 N^2 iterations ends with 1.505 times the wire length of a cold start at N^2 (95% CI 1.476 to 1.535).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run1/analysis.json#/primary_warm01_over_cold1",
+    "results/extension-validation.json#/recomputed/primary"
+   ],
+   "display_values": [
+    "60",
+    "4",
+    "2",
+    "144",
+    "288",
+    "0.1",
+    "1.505",
+    "95",
+    "1.476",
+    "1.535"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The sealed target was an upper bound of at most 1.03, so the hypothesis that the warm start matches the N^2 result within 3% failed.",
+   "label": "actual local execution",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/extension-run1/analysis.json#/verdict"
+   ],
+   "display_values": [
+    "1.03",
+    "3"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The 95% interval half-width is 2.0%, inside the 3% precision floor.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/primary_half_width"
+   ],
+   "display_values": [
+    "95",
+    "2.0",
+    "3"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "At an equal budget of 0.1 N^2, the warm start ends at 0.934 times the cold start wire length (95% CI 0.919 to 0.949) and wins in 53 of 60 instances.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run1/analysis.json#/warm01_over_cold01",
+    "results/extension-run1/analysis.json#/warm_wins_at_01"
+   ],
+   "display_values": [
+    "0.1",
+    "0.934",
+    "95",
+    "0.919",
+    "0.949",
+    "53",
+    "60"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Against a cold start at 3 N^2 the warm start ratio is 1.715 (95% CI 1.690 to 1.741).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run1/analysis.json#/warm01_over_cold3"
+   ],
+   "display_values": [
+    "3",
+    "1.715",
+    "95",
+    "1.690",
+    "1.741"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Mean initial wire length is 1181.12 for the warm start and 1489.42 for a random start over 60 instances each, so the ordering does supply locality.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/mean_initial_warm",
+    "results/extension-validation.json#/recomputed/mean_initial_random"
+   ],
+   "display_values": [
+    "1181.12",
+    "1489.42",
+    "60"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Summed wall seconds over 60 instances: warm 0.1 N^2 10.1, cold 0.1 N^2 9.9, cold N^2 47.1, cold 3 N^2 127.1.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/wall_seconds_per_arm"
+   ],
+   "display_values": [
+    "60",
+    "0.1",
+    "10.1",
+    "9.9",
+    "47.1",
+    "3",
+    "127.1"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A separate validator passed 14 of 14 checks and rejected 7 of 7 corrupted copies of the outputs.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "14",
+    "7"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun reproduced 720 of 720 wire length, initial wire length and T0 values bitwise and gave the same verdict.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/bitwise_equal_floats",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "720"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "On a 2-bit development slice (3 seeds) our cold SA fell from 508.79 to 326.68 to 224.65 at 0.01, 0.1 and 1 N^2, but at 3 N^2 it was still 8.6% lower than at N^2, so the plateau the paper shows near N^2 did not appear with our own schedule.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/baseline-dev/summary.json"
+   ],
+   "display_values": [
+    "2",
+    "3",
+    "508.79",
+    "326.68",
+    "224.65",
+    "0.01",
+    "0.1",
+    "1",
+    "8.6"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Our code is a separate Python implementation of the placement and pre-routing MST wire length only; routing, partitioning and the paper's circuits and runtime ratios are not covered.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "PROTOCOL.md",
+    "src/nmplace.py"
+   ],
+   "display_values": []
+  }
+ ]
+}

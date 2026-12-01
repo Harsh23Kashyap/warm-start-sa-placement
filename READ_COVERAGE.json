@@ -1,0 +1,75 @@
+{
+ "paper": {
+  "title": "Algorithmic Tradeoff Exploration for Component Placement and Wire Routing in Nanomodular Electronics",
+  "version": "arXiv 2510.03126v1",
+  "url": "https://arxiv.org/abs/2510.03126",
+  "pdf_sha256": "22446061f6f1f971efb1aa38be7316ae394ae8fa766e350bbffbacba1323332a"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "I Introduction",
+  "IV Approach Overview",
+  "V Placement and Routing for NE (A Formal Notations, B SA-Based Component Placement, C Prim's and BFS/Weighted A* Routing)",
+  "Algorithm 1 and Algorithm 2 LaTeX",
+  "VI Evaluation (A Main Results, B End-to-End Analysis, C Sensitivity Studies, D Visualization)",
+  "VII Conclusion and Future Work",
+  "Table II",
+  "Table III",
+  "Table IV",
+  "Fig. 4",
+  "Fig. 5"
+ ],
+ "pages_total": 11,
+ "pages_read": 8,
+ "pages_skimmed": 3,
+ "pages_read_list": [
+  1,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "pages_skimmed_list": [
+  2,
+  10,
+  11
+ ],
+ "figures_total": 6,
+ "figures_inspected": [
+  "Fig. 4 (page 8, rendered as image)",
+  "Fig. 5 (page 8, rendered as image)",
+  "Table II (LaTeX source)",
+  "Table III (LaTeX source)",
+  "Table IV (LaTeX source)"
+ ],
+ "code": {
+  "repo": "none released",
+  "commit": "",
+  "license": "none",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "Section II Background and Section III Scope and Related Work (page 2)",
+   "reason": "express depth, skimmed"
+  },
+  {
+   "path": "References (pages 10 and 11)",
+   "reason": "express depth, only the two RISC-V benchmark entries read"
+  },
+  {
+   "path": "Figs. 1, 2, 3, 6",
+   "reason": "not inspected as images; captions and surrounding text read"
+  }
+ ],
+ "open_questions": [
+  "Exact transistor-level netlists for Cir.1 to Cir.3 are not released; how were the 42, 4,976 and 39,086 transistor counts produced from the Verilog?",
+  "SA initial temperature T, cooling constant k_T and stop threshold epsilon are not given numerically; only T_N = N^2 iterations per block is stated.",
+  "Grid spacing g for Manhattan routing is not given numerically.",
+  "Cir.4 benchmark repository has no license file, so it cannot be redistributed."
+ ]
+}
