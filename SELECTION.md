@@ -1,6 +1,6 @@
 # Paper selection: Alexandros Daglis
 
-Speed-first rule (Harsh, 1 Dec): at most 2 candidates, take the first that passes feasibility with pip or npm code, public data and a primary run under 30 minutes on CPU. No pre-screen file existed. Candidates came from the arXiv API query `au:Daglis` on 2026-12-01, filtered to papers on which he is an author in his architecture group and whose topic is not a kernel or cycle-level simulator study.
+Speed-first rule (Harsh, 1 Dec): at most 2 candidates, take the first that passes feasibility with pip or npm code, public data and a primary run under 30 minutes on CPU. No preliminary review file existed. Candidates came from the arXiv API query `au:Daglis` on 2026-12-01, filtered to papers on which he is an author in his architecture group and whose topic is not a kernel or cycle-level simulator study.
 
 ## Candidate 1: Algorithmic Tradeoff Exploration for Component Placement and Wire Routing in Nanomodular Electronics
 - Venue and year: arXiv 2510.03126v1, 2025 (venue not stated in the arXiv record)
